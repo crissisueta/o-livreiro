@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrada — O Livreiro</title><link rel="stylesheet" href="/static/admin.css"></head>
+<body class="login-page">
+  <form class="login-card" method="post">
+    <span class="seal">OL</span><h1>Painel da Livraria</h1>
+    <label>Senha<input type="password" name="password" required autofocus></label>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <button type="submit">Entrar</button>
+  </form>
+</body>
+</html>

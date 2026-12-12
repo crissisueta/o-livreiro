@@ -1,0 +1,16 @@
+{
+  "type":"object",
+  "required":["request_id","type","name","contact","created_at"],
+  "properties":{
+    "request_id":{"type":"string"},
+    "type":{"type":"enum","enum":["reservation","wishlist","new-book-request"]},
+    "name":{"type":"string","minLength":2},
+    "contact":{"type":"string","pattern":"^[0-9+() -]{8,20}$"},
+    "book_id":{"type":"string"},
+    "title":{"type":"string"},
+    "author":{"type":"string"},
+    "comments":{"type":"string","maxLength":1000},
+    "created_at":{"type":"string","format":"date-time"},
+    "status":{"type":"string","enum":["pending","approved","rejected","completed","fulfilled","unavailable"]}
+  }
+}

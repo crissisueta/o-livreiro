@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="O Livreiro — livros usados e novas histórias">
+  <title>O Livreiro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <button class="brand" data-page="home" aria-label="Ir para início">
+      <span class="brand-mark">OL</span>
+      <span><strong id="storeName">O Livreiro</strong><small id="storeTagline">Livros usados, histórias novas</small></span>
+    </button>
+  </header>
+
+  <nav class="book-tabs" aria-label="Navegação principal">
+    <button class="book-tab active" data-page="home"><span>Início</span></button>
+    <button class="book-tab" data-page="catalogue"><span>Acervo</span></button>
+    <button class="book-tab" data-page="wishlist"><span>Encomendas</span></button>
+    <button class="book-tab" data-page="about"><span>A Livraria</span></button>
+  </nav>
+
+  <main id="pageRoot">
+    <section class="page active" id="home" data-page-panel>
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Bem-vindo à estante</p>
+          <h1 id="heroTitle">Livros usados,<br>histórias novas</h1>
+          <p id="heroDescription"></p>
+          <button class="primary-button" data-page="catalogue">Explorar o acervo</button>
+        </div>
+        <div class="hero-books" aria-hidden="true">
+          <span class="standing-book b1"></span>
+          <span class="standing-book b2"></span>
+          <span class="standing-book b3"></span>
+        </div>
+      </div>
+      <div class="section-heading"><p>Escolhas da semana</p><h2>Destaques</h2></div>
+      <div class="book-grid" id="featuredBooks"></div>
+      <div class="section-heading"><p>Acabaram de chegar</p><h2>Novidades</h2></div>
+      <div class="book-grid compact" id="recentBooks"></div>
+    </section>
+
+    <section class="page" id="catalogue" data-page-panel>
+      <div class="catalogue-heading">
+        <div><p class="eyebrow">Catálogo completo</p><h1>Nosso acervo</h1></div>
+        <span id="bookCount" class="catalogue-count"></span>
+      </div>
+      <div class="catalogue-tools">
+        <label class="search"><span>Pesquisar</span><input id="searchInput" type="search" placeholder="Título ou autor"></label>
+        <label><span>Gênero</span><select id="genreFilter"><option value="">Todos</option></select></label>
+        <label><span>Ordenar</span><select id="sortSelect">
+          <option value="recent">Mais recentes</option>
+          <option value="title">Título A–Z</option>
+          <option value="price-low">Menor preço</option>
+          <option value="price-high">Maior preço</option>
+        </select></label>
+      </div>
+      <div class="book-grid" id="catalogueGrid"></div>
+    </section>
+
+    <section class="page" id="wishlist" data-page-panel>
+      <div class="split-layout">
+        <div class="request-copy">
+          <p class="eyebrow">Deixe-nos procurar</p>
+          <h1>Livro procurado</h1>
+          <p>Não encontrou o que procura? Conte-nos o título ou adicione um livro do acervo à sua lista de interesse.</p>
+          <blockquote>“Um livro nunca chega por acaso.”</blockquote>
+        </div>
+        <form id="wishForm" class="paper-form">
+          <input type="hidden" name="type" value="wishlist">
+          <div class="form-row">
+            <label>Seu nome<input name="name" required minlength="2" autocomplete="name"></label>
+            <label>WhatsApp<input name="contact" required inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"></label>
+          </div>
+          <label>Livro do acervo (opcional)
+            <select name="book_id" id="wishBookSelect"><option value="">Outro livro / pedido especial</option></select>
+          </label>
+          <div class="form-row" id="desiredBookFields">
+            <label>Título desejado<input name="title"></label>
+            <label>Autor<input name="author"></label>
+          </div>
+          <label>Observações<textarea name="comments" maxlength="1000" rows="4" placeholder="Condição, edição ou prazo desejado"></textarea></label>
+          <p class="privacy-note">Seu contato será usado apenas para responder ao pedido.</p>
+          <button class="primary-button" type="submit">Enviar pedido</button>
+          <p class="form-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="page" id="about" data-page-panel>
+      <div class="about-layout">
+        <div class="about-card">
+          <p class="eyebrow">Sobre nós</p>
+          <h1 id="aboutTitle">O Livreiro</h1>
+          <p id="aboutDescription"></p>
+          <dl class="store-details">
+            <div><dt>Localização</dt><dd id="storeAddress"></dd></div>
+            <div><dt>Horário</dt><dd id="storeHours"></dd></div>
+            <div><dt>Contato</dt><dd id="storeEmail"></dd></div>
+          </dl>
+        </div>
+        <div class="map-card">
+          <div class="map-lines" aria-hidden="true"></div>
+          <a id="whatsappLink" class="whatsapp-button" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="bookDialog" class="book-dialog">
+    <button class="dialog-close" aria-label="Fechar">×</button>
+    <div id="bookDialogContent"></div>
+  </dialog>
+
+  <footer>
+    <span>O Livreiro</span>
+    <small>Catálogo de livros usados</small>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

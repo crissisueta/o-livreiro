@@ -1,0 +1,95 @@
+:root {
+  --paper:#f2e8d5; --ink:#38291f; --burgundy:#722f37; --green:#596b50;
+  --gold:#b3945a; --cream:#fbf6ea; --line:#d6c8ac;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:"Libre Baskerville",serif; }
+body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.18;
+  background-image:radial-gradient(#806d50 0.6px, transparent 0.7px); background-size:7px 7px; }
+.masthead { min-height:115px; display:flex; align-items:center; justify-content:center; border-bottom:1px solid rgba(56,41,31,.12); }
+.brand { border:0; background:none; color:inherit; display:flex; align-items:center; gap:14px; cursor:pointer; }
+.brand-mark { width:52px; height:52px; border:2px solid var(--ink); border-radius:50%; display:grid; place-items:center; font:700 18px "Cormorant Garamond",serif; transform:rotate(-4deg); }
+.brand strong { display:block; font:700 35px "Cormorant Garamond",serif; line-height:.9; }
+.brand small { display:block; margin-top:8px; font-size:9px; letter-spacing:.16em; text-transform:uppercase; }
+.book-tabs { height:50px; max-width:1060px; margin:auto; display:flex; align-items:flex-end; padding:0 20px; gap:5px; position:relative; z-index:3; }
+.book-tab { height:42px; min-width:145px; border:1px solid rgba(56,41,31,.22); border-bottom:0; border-radius:10px 10px 0 0;
+  background:#d9cba9; color:var(--ink); font:700 14px "Libre Baskerville",serif; cursor:pointer;
+  box-shadow:0 -3px 8px rgba(56,41,31,.07); transform:translateY(5px); transition:.18s ease; }
+.book-tab:nth-child(2) { background:#cbd0b9; }
+.book-tab:nth-child(3) { background:#ddbdb6; }
+.book-tab:nth-child(4) { background:#d8c18d; }
+.book-tab span { display:block; border-top:1px solid rgba(255,255,255,.5); border-radius:8px 8px 0 0; padding-top:10px; }
+.book-tab:hover { transform:translateY(1px); }
+.book-tab.active { height:50px; background:var(--cream); transform:translateY(0); box-shadow:0 -5px 12px rgba(56,41,31,.11); }
+#pageRoot { max-width:1060px; min-height:650px; margin:0 auto; position:relative; z-index:2; background:var(--cream);
+  border:1px solid rgba(56,41,31,.18); border-radius:4px 4px 0 0; box-shadow:0 15px 40px rgba(56,41,31,.12); overflow:hidden; }
+.page { display:none; min-height:650px; padding:58px 64px; }
+.page.active { display:block; animation:pageEnter .32s ease-out; }
+.page.leaving { display:block; animation:pageLeave .16s ease-in forwards; }
+@keyframes pageEnter { from { opacity:.2; transform:translateX(22px) perspective(900px) rotateY(-2deg); } to { opacity:1; transform:none; } }
+@keyframes pageLeave { to { opacity:0; transform:translateX(-18px); } }
+.hero { min-height:330px; display:grid; grid-template-columns:1.25fr .75fr; align-items:center; border-bottom:1px solid var(--line); margin-bottom:44px; }
+.eyebrow { color:var(--burgundy); font-size:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+.hero h1,.catalogue-heading h1,.split-layout h1,.about-card h1 { margin:12px 0 18px; font:700 66px/0.95 "Cormorant Garamond",serif; }
+.hero p:not(.eyebrow) { max-width:520px; line-height:1.8; color:#695a4d; }
+.primary-button { border:0; border-radius:2px; background:var(--burgundy); color:white; padding:14px 22px; font:700 12px "Libre Baskerville",serif; cursor:pointer; box-shadow:0 4px 0 #502129; }
+.primary-button:hover { background:#843943; transform:translateY(-1px); }
+.primary-button:active { transform:translateY(2px); box-shadow:0 2px 0 #502129; }
+.hero-books { height:260px; display:flex; align-items:flex-end; justify-content:center; gap:8px; padding-bottom:35px; }
+.standing-book { display:block; width:82px; height:220px; border:2px solid var(--ink); border-radius:3px 8px 2px 3px; box-shadow:8px 9px 0 rgba(56,41,31,.12); }
+.b1 { height:200px; background:#9aa184; transform:rotate(-5deg); }
+.b2 { height:240px; background:#a9454d; }
+.b3 { height:180px; background:#bca66f; transform:rotate(6deg); }
+.section-heading { display:flex; align-items:baseline; gap:16px; margin:0 0 18px; }
+.section-heading p { color:var(--burgundy); font-size:10px; text-transform:uppercase; letter-spacing:.12em; }
+.section-heading h2 { margin:0; font:700 32px "Cormorant Garamond",serif; }
+.book-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-bottom:48px; }
+.book-card { border:0; background:transparent; color:inherit; text-align:left; padding:0; cursor:pointer; min-width:0; }
+.book-cover { position:relative; aspect-ratio:3/4.2; background:#ded2b8; border:1px solid rgba(56,41,31,.22); border-radius:2px 7px 7px 2px; display:grid; place-items:center; overflow:hidden; box-shadow:6px 7px 12px rgba(56,41,31,.13); transition:.2s ease; }
+.book-card:hover .book-cover { transform:translateY(-5px) rotate(-1deg); box-shadow:9px 12px 15px rgba(56,41,31,.16); }
+.book-cover img { width:100%; height:100%; object-fit:cover; }
+.cover-fallback { width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:18px; background:linear-gradient(135deg,#7a4a42,#4d2927); color:#f5ecd8; border:8px solid #c1aa72; }
+.cover-fallback strong { font:700 23px "Cormorant Garamond",serif; }
+.cover-fallback small { margin-top:12px; font-size:9px; letter-spacing:.12em; }
+.book-card h3 { margin:12px 0 4px; font:700 17px "Cormorant Garamond",serif; line-height:1.05; }
+.book-card .author { color:#766858; font-size:10px; }
+.book-card .price { display:block; color:var(--burgundy); font-size:13px; margin-top:8px; }
+.book-card .unavailable { color:#777; text-decoration:line-through; }
+.catalogue-heading { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:25px; }
+.catalogue-count { font-size:11px; color:#766858; margin-bottom:12px; }
+.catalogue-tools { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; padding:14px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-bottom:30px; }
+label span,.catalogue-tools label { display:block; font-size:9px; text-transform:uppercase; letter-spacing:.08em; }
+.catalogue-tools input,.catalogue-tools select,.paper-form input,.paper-form select,.paper-form textarea { width:100%; margin-top:7px; border:1px solid #cfc1a5; border-radius:2px; background:#fffdf7; color:var(--ink); font:12px "Libre Baskerville",serif; padding:11px; }
+.split-layout { display:grid; grid-template-columns:.75fr 1.25fr; gap:60px; }
+.request-copy blockquote { margin-top:70px; border-left:3px solid var(--gold); padding-left:16px; color:var(--burgundy); font:700 italic 24px "Cormorant Garamond",serif; }
+.paper-form { border:1px solid var(--line); background:#f8f1df; padding:30px; box-shadow:8px 8px 0 rgba(56,41,31,.06); }
+.paper-form label { display:block; margin-bottom:16px; font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.privacy-note { font-size:9px; color:#786a5a; }
+.form-message { min-height:18px; font-size:11px; }
+.form-message.error { color:#9d2b34; }.form-message.success { color:#4f6846; }
+.about-layout { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+.store-details { margin-top:35px; }.store-details div { display:grid; grid-template-columns:110px 1fr; border-top:1px solid var(--line); padding:12px 0; }
+.store-details dt { font-size:9px; text-transform:uppercase; }.store-details dd { margin:0; font-size:12px; line-height:1.6; }
+.map-card { min-height:440px; position:relative; background:#d5cfb5; display:grid; place-items:end center; padding:35px; overflow:hidden; }
+.map-lines { position:absolute; inset:-20%; background:repeating-linear-gradient(35deg,transparent 0 35px,#b0a78c 36px 38px),repeating-linear-gradient(125deg,transparent 0 55px,#b0a78c 56px 58px); opacity:.7; transform:rotate(-8deg); }
+.whatsapp-button { position:relative; z-index:2; color:white; background:var(--green); text-decoration:none; padding:15px 20px; font-size:11px; box-shadow:0 5px 0 #3e4c37; }
+.book-dialog { width:min(820px,calc(100% - 30px)); border:1px solid var(--line); background:var(--cream); color:var(--ink); box-shadow:0 30px 80px rgba(56,41,31,.35); padding:0; }
+.book-dialog::backdrop { background:rgba(56,41,31,.55); backdrop-filter:blur(2px); }
+.dialog-close { position:absolute; right:14px; top:10px; z-index:2; border:0; background:none; font-size:28px; cursor:pointer; color:var(--ink); }
+.dialog-layout { display:grid; grid-template-columns:300px 1fr; gap:36px; padding:40px; }
+.dialog-layout .book-cover { height:420px; }
+.dialog-layout h2 { margin:8px 0 5px; font:700 42px "Cormorant Garamond",serif; }
+.dialog-layout .author { color:#766858; }
+.dialog-layout .description { line-height:1.8; }
+.detail-meta { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); margin:20px 0; }
+.detail-meta div { border-bottom:1px solid var(--line); padding:10px 0; }.detail-meta dt { font-size:8px; text-transform:uppercase; }.detail-meta dd { margin:4px 0 0; font-size:11px; }
+.detail-actions { display:flex; gap:10px; }.secondary-button { border:1px solid var(--burgundy); background:transparent; color:var(--burgundy); padding:13px 18px; font:700 11px "Libre Baskerville",serif; cursor:pointer; }
+footer { max-width:1060px; height:100px; margin:auto; display:flex; align-items:center; justify-content:center; gap:12px; color:#776958; }
+footer span { font:700 18px "Cormorant Garamond",serif; } footer small { border-left:1px solid #bfb08f; padding-left:12px; }
+@media(max-width:800px) {
+  .masthead { min-height:90px; }.book-tabs { padding:0 8px; overflow-x:auto; }.book-tab { min-width:108px; }
+  #pageRoot { border-radius:0; }.page { padding:38px 24px; }.hero { grid-template-columns:1fr; }.hero-books { display:none; }.hero h1,.catalogue-heading h1,.split-layout h1,.about-card h1 { font-size:48px; }
+  .book-grid { grid-template-columns:repeat(2,1fr); }.catalogue-tools,.split-layout,.about-layout { grid-template-columns:1fr; }.split-layout { gap:30px; }.request-copy blockquote { margin-top:30px; }
+  .dialog-layout { grid-template-columns:1fr; }.dialog-layout .book-cover { height:auto; max-height:420px; }.detail-actions { flex-direction:column; }
+}
