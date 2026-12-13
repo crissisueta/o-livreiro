@@ -1,0 +1,17 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "o-livreiro",
+	"pages_build_output_dir": "./docs",
+	"compatibility_date": "2026-12-12",
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "o-livreiro",
+			"database_id": "a94dd491-6355-447b-ad1d-00c6e3a21fdc",
+			"migrations_dir": "migrations"
+		}
+	],
+	"vars": {
+		"ALLOWED_ORIGINS": ""
+	}
+}

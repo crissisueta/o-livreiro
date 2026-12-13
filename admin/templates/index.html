@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
   <title>Gestão — O Livreiro</title><link rel="stylesheet" href="/static/admin.css">
 </head>
 <body>
@@ -13,8 +14,9 @@
       <button data-admin-page="reservations">Reservas</button>
       <button data-admin-page="wishes">Desejos</button>
     </nav>
-    <button id="syncButton" class="sync-button">Sincronizar</button>
-    <p id="syncStatus"></p><a href="/logout" class="logout">Sair</a>
+    <button id="syncButton" class="sync-button">Atualizar dados</button>
+    <p id="syncStatus">{% if api_configured %}API Cloudflare{% else %}Configure o arquivo .env{% endif %}</p>
+    <form method="post" action="/logout" class="logout-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="logout" type="submit">Sair</button></form>
   </aside>
   <main>
     <section class="admin-page active" id="dashboard">
@@ -31,6 +33,10 @@
     <section class="admin-page" id="inventory">
       <header><p>Estoque</p><h2>Acervo</h2></header>
       <button class="add-button" id="addBook">+ Novo livro</button>
+      <div class="inventory-tools">
+        <input id="inventorySearch" type="search" placeholder="Pesquisar título ou autor">
+        <select id="inventoryAvailability"><option value="">Todas as disponibilidades</option><option value="available">Disponível</option><option value="reserved">Reservado</option><option value="sold">Vendido</option></select>
+      </div>
       <div class="table-wrap"><table><thead><tr><th>Livro</th><th>Autor</th><th>Preço</th><th>Status</th><th></th></tr></thead><tbody id="bookTable"></tbody></table></div>
     </section>
 
@@ -52,12 +58,12 @@
       <div class="form-grid">
         <label>Título<input name="title" required></label><label>Autor<input name="author" required></label>
         <label>Editora<input name="publisher"></label><label>Ano<input name="year" type="number"></label>
-        <label>Gênero<input name="genre"></label><label>Preço<input name="price" type="number" min="0" step="0.01" required></label>
+        <label>Categoria<select name="category" id="bookCategory"><option value="">Sem categoria</option></select></label><label>Preço<input name="price" type="number" min="0" step="0.01" required></label>
         <label>Condição<select name="condition"><option>Excelente</option><option selected>Bom</option><option>Regular</option><option>Ruim</option></select></label>
-        <label>Status<select name="available"><option value="true">Disponível</option><option value="false">Reservado</option></select></label>
+        <label>Disponibilidade<select name="availability"><option value="available">Disponível</option><option value="reserved">Reservado</option><option value="sold">Vendido</option></select></label>
       </div>
       <label>Descrição<textarea name="description" rows="3"></textarea></label>
-      <label>Capa<input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp"></label>
+      <label>URL da capa (HTTPS)<input name="cover" type="url" placeholder="https://..."></label>
       <label class="check"><input type="checkbox" name="featured"> Livro em destaque</label>
       <button type="submit" class="save-button">Salvar livro</button>
     </form>

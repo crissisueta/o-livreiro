@@ -68,6 +68,8 @@ label span,.catalogue-tools label { display:block; font-size:9px; text-transform
 .privacy-note { font-size:9px; color:#786a5a; }
 .form-message { min-height:18px; font-size:11px; }
 .form-message.error { color:#9d2b34; }.form-message.success { color:#4f6846; }
+.empty-state { color:#786a5a; font-size:12px; line-height:1.7; padding:16px 0; }
+.primary-button:disabled { opacity:.55; cursor:not-allowed; transform:none; }
 .about-layout { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
 .store-details { margin-top:35px; }.store-details div { display:grid; grid-template-columns:110px 1fr; border-top:1px solid var(--line); padding:12px 0; }
 .store-details dt { font-size:9px; text-transform:uppercase; }.store-details dd { margin:0; font-size:12px; line-height:1.6; }

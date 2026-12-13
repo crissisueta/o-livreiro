@@ -4,6 +4,7 @@
 <title>Entrada — O Livreiro</title><link rel="stylesheet" href="/static/admin.css"></head>
 <body class="login-page">
   <form class="login-card" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
     <span class="seal">OL</span><h1>Painel da Livraria</h1>
     <label>Senha<input type="password" name="password" required autofocus></label>
     {% if error %}<p class="error">{{ error }}</p>{% endif %}
