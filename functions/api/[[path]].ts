@@ -19,6 +19,8 @@ interface D1Database {
 interface Env {
   DB: D1Database;
   ADMIN_TOKEN?: string;
+  ADMIN_PASSWORD?: string;
+  ADMIN_SESSION_SECRET?: string;
   ALLOWED_ORIGINS?: string;
 }
 
@@ -196,7 +198,7 @@ async function expireReservations(db: D1Database): Promise<void> {
   }
 }
 
-async function applyRateLimit(request: Request, db: D1Database, key: string, limit: number): Promise<boolean> {
+export async function applyRateLimit(request: Request, db: D1Database, key: string, limit: number): Promise<boolean> {
   const now = Math.floor(Date.now() / 1000);
   const windowStart = Math.floor(now / 60) * 60;
   const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
@@ -396,8 +398,8 @@ async function adminRequest(request: Request, env: Env, path: string): Promise<R
     return json(categories.results);
   }
   if (path === "/admin/books" && request.method === "POST") {
-    const data = await request.json().catch(() => null) as Record<string, unknown> | null;
-    if (!data) return error("Envie um corpo JSON válido.", 400);
+    const data = await jsonBody(request);
+    if (data instanceof Response) return data;
     const checked = validateBook(data);
     if (checked.error) return error(checked.error, 400);
     const id = text(data.id, 80) || `LV-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
@@ -434,8 +436,8 @@ async function adminRequest(request: Request, env: Env, path: string): Promise<R
 
   const bookMatch = path.match(/^\/admin\/books\/([A-Za-z0-9_-]{1,80})$/);
   if (bookMatch && request.method === "PUT") {
-    const data = await request.json().catch(() => null) as Record<string, unknown> | null;
-    if (!data) return error("Envie um corpo JSON válido.", 400);
+    const data = await jsonBody(request);
+    if (data instanceof Response) return data;
     const checked = validateBook(data);
     if (checked.error) return error(checked.error, 400);
     const book = checked.value!;
@@ -483,8 +485,9 @@ async function adminRequest(request: Request, env: Env, path: string): Promise<R
   }
   const reservationMatch = path.match(/^\/admin\/reservations\/([0-9a-f-]{36})$/i);
   if (reservationMatch && request.method === "PATCH") {
-    const data = await request.json().catch(() => null) as Record<string, unknown> | null;
-    const status = data?.status;
+    const data = await jsonBody(request);
+    if (data instanceof Response) return data;
+    const status = data.status;
     const reservation = await db.prepare(
       "SELECT id, book_id, status FROM reservations WHERE id = ?",
     ).bind(reservationMatch[1]).first<{ id: string; book_id: string; status: string }>();
@@ -521,14 +524,15 @@ async function adminRequest(request: Request, env: Env, path: string): Promise<R
   }
   const wishMatch = path.match(/^\/admin\/wishlist\/([0-9a-f-]{36})$/i);
   if (wishMatch && request.method === "PATCH") {
-    const data = await request.json().catch(() => null) as Record<string, unknown> | null;
-    if (!["pending", "fulfilled", "unavailable"].includes(String(data?.status))) {
+    const data = await jsonBody(request);
+    if (data instanceof Response) return data;
+    if (!["pending", "fulfilled", "unavailable"].includes(String(data.status))) {
       return error("Status de lista de desejos inválido.", 400);
     }
     const result = await db.prepare(
       "UPDATE wishlist_entries SET status=?, updated_at=? WHERE id=?",
-    ).bind(data!.status, new Date().toISOString(), wishMatch[1]).run();
-    return result.meta.changes ? json({ id: wishMatch[1], status: data!.status }) : error("Pedido não encontrado.", 404);
+    ).bind(data.status, new Date().toISOString(), wishMatch[1]).run();
+    return result.meta.changes ? json({ id: wishMatch[1], status: data.status }) : error("Pedido não encontrado.", 404);
   }
   if (wishMatch && request.method === "DELETE") {
     const result = await db.prepare("DELETE FROM wishlist_entries WHERE id = ?").bind(wishMatch[1]).run();

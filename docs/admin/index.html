@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Administração de O Livreiro">
+  <title>Gestão — O Livreiro</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin-layout">
+  <aside class="sidebar">
+    <a class="brand" href="/admin/" aria-label="Painel O Livreiro">
+      <span class="seal">OL</span><span><strong>O Livreiro</strong><small>Gestão da livraria</small></span>
+    </a>
+    <nav aria-label="Administração">
+      <button class="nav-button active" data-admin-page="dashboard">Painel</button>
+      <button class="nav-button" data-admin-page="inventory">Acervo</button>
+      <button class="nav-button" data-admin-page="reservations">Reservas</button>
+      <button class="nav-button" data-admin-page="wishes">Lista de desejos</button>
+    </nav>
+    <p class="sync-status" id="syncStatus" role="status">Conectando…</p>
+    <div class="sidebar-actions">
+      <button id="syncButton" class="secondary-button">Atualizar dados</button>
+      <button id="logoutButton" class="logout-button">Sair</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <section class="admin-page active" id="dashboard">
+      <header class="page-heading"><p class="eyebrow">Painel geral</p><h1>Visão da livraria</h1></header>
+      <div class="stat-grid">
+        <article><span id="statTotal">—</span><p>Livros</p></article>
+        <article><span id="statAvailable">—</span><p>Disponíveis</p></article>
+        <article><span id="statReserved">—</span><p>Reservados</p></article>
+        <article><span id="statPendingReservations">—</span><p>Reservas pendentes</p></article>
+        <article><span id="statPendingWishes">—</span><p>Pedidos pendentes</p></article>
+      </div>
+    </section>
+
+    <section class="admin-page" id="inventory">
+      <header class="page-heading"><p class="eyebrow">Estoque</p><h1>Acervo</h1></header>
+      <div class="inventory-toolbar">
+        <label class="sr-only" for="inventorySearch">Pesquisar acervo</label>
+        <input id="inventorySearch" type="search" placeholder="Pesquisar título ou autor">
+        <label class="sr-only" for="inventoryAvailability">Filtrar disponibilidade</label>
+        <select id="inventoryAvailability">
+          <option value="">Todas as disponibilidades</option>
+          <option value="available">Disponível</option>
+          <option value="reserved">Reservado</option>
+          <option value="sold">Vendido</option>
+        </select>
+        <button class="primary-button" id="addBook">+ Novo livro</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Livro</th><th>Autor</th><th>Preço</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody id="bookTable"><tr><td colspan="5">Carregando acervo…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-page" id="reservations">
+      <header class="page-heading"><p class="eyebrow">Atendimento</p><h1>Reservas</h1></header>
+      <div id="reservationList" class="request-list" aria-live="polite"></div>
+    </section>
+
+    <section class="admin-page" id="wishes">
+      <header class="page-heading"><p class="eyebrow">Atendimento</p><h1>Lista de desejos</h1></header>
+      <div id="wishList" class="request-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <dialog id="bookEditor">
+    <form id="bookForm">
+      <button type="button" class="dialog-close" id="closeEditor" aria-label="Fechar">×</button>
+      <h2 id="editorTitle">Novo livro</h2>
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <label>Título<input name="title" maxlength="200" required></label>
+        <label>Autor<input name="author" maxlength="160" required></label>
+        <label>Editora<input name="publisher" maxlength="160"></label>
+        <label>Ano<input name="year" type="number" min="0" max="9999"></label>
+        <label>Categoria<select name="category" id="bookCategory"><option value="">Sem categoria</option></select></label>
+        <label>Preço<input name="price" type="number" min="0" max="1000000" step="0.01" required></label>
+        <label>Condição<select name="condition"><option>Excelente</option><option selected>Bom</option><option>Regular</option><option>Ruim</option></select></label>
+        <label>Disponibilidade<select name="availability"><option value="available">Disponível</option><option value="reserved">Reservado</option><option value="sold">Vendido</option></select></label>
+      </div>
+      <label>Descrição<textarea name="description" maxlength="4000" rows="3"></textarea></label>
+      <label>URL da capa (HTTPS)<input name="cover" type="url" maxlength="1000" placeholder="https://..."></label>
+      <label class="check-label"><input type="checkbox" name="featured"> Livro em destaque</label>
+      <p class="form-message" id="editorMessage" role="status"></p>
+      <button type="submit" class="primary-button">Salvar livro</button>
+    </form>
+  </dialog>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

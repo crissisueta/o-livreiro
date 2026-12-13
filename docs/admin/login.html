@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Acesso administrativo de O Livreiro">
+  <title>Entrada — O Livreiro</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <span class="seal" aria-hidden="true">OL</span>
+    <p class="eyebrow">Área restrita</p>
+    <h1>Painel da Livraria</h1>
+    <p>Entre com a senha administrativa para gerenciar o acervo e os pedidos.</p>
+    <form id="loginForm">
+      <label for="password">Senha administrativa</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+      <button class="primary-button" type="submit">Entrar</button>
+      <p class="form-message" id="loginMessage" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script src="/admin/login.js"></script>
+</body>
+</html>
